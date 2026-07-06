@@ -2,6 +2,30 @@
 
 Command-line library manager on SQLite. Search books, check them in/out, list active loans, and handle fines from a text menu.
 
+## New: React UI ("The Neodymium Library")
+
+An interactive frontend in `frontend/` replaces the plain HTML templates. It talks to
+Django through JSON endpoints (`baseGUI/libraryApp/api.py`) and adds live search,
+book covers from Open Library, a stats dashboard, sortable tables, and toast
+notifications.
+
+Run it with two terminals:
+
+```bash
+# Terminal 1 — Django API (port 8000)
+cd baseGUI
+python manage.py runserver
+
+# Terminal 2 — React app (port 5173)
+cd frontend
+npm install        # first time only (requires Node 18+)
+npm run dev
+```
+
+Then open http://localhost:5173/ — the Vite dev server proxies `/api` requests to
+Django automatically. The old server-rendered pages still work at
+http://127.0.0.1:8000/ if you need them.
+
 ## Requirements
 - Python 3.10+
 - Official Django release (At least ver 5.2.9)
