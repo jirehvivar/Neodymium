@@ -1,5 +1,14 @@
 // Small fetch helpers for the Django JSON API.
 // In dev, Vite proxies /api to http://127.0.0.1:8000 (see vite.config.js).
+// With VITE_DEMO=1 (the GitHub Pages build) requests are answered
+// client-side from a data snapshot instead — see demoApi.js.
+
+export const DEMO_MODE = import.meta.env.VITE_DEMO === "1";
+
+async function demo(method, path, body) {
+  const { handleDemoRequest } = await import("./demoApi");
+  return handleDemoRequest(method, path, body);
+}
 
 async function handle(response) {
   let data = {};
@@ -15,10 +24,12 @@ async function handle(response) {
 }
 
 export function apiGet(path) {
+  if (DEMO_MODE) return demo("GET", path);
   return fetch(path).then(handle);
 }
 
 export function apiPost(path, body) {
+  if (DEMO_MODE) return demo("POST", path, body);
   return fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

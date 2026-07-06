@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import { DEMO_MODE } from "./api";
 import { ToastProvider } from "./components/Toast";
 import Dashboard from "./pages/Dashboard";
 import Search from "./pages/Search";
@@ -17,6 +18,11 @@ export default function App() {
           <span className="flourish">✦</span>
         </h1>
         <p className="site-subtitle">est. 2025 · open late, fines forgiven rarely</p>
+        {DEMO_MODE && (
+          <p className="demo-banner">
+            Demo copy — fully interactive, changes reset on refresh.
+          </p>
+        )}
         <nav className="site-nav">
           <NavLink to="/" end>Front desk</NavLink>
           <NavLink to="/search">Browse</NavLink>
